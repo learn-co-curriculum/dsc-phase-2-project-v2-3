@@ -17,4 +17,4 @@ The real estate industry is one of the thriving industries as people have come t
 ### Data Understanding
 We have been provided with data from the King County House Sales dataset found in the data folder of our repository .The column names we are intreasted in :id,price,bedrooms ,bathrooms,sqft_living ,sqft_lot ,floors,waterfront,condition,grade,yr_built. The columns that may not be useful to us will be dropped .
 
-
+anything
