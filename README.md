@@ -1,285 +1,211 @@
-# Phase 2 Project Description
-
-Another module down - you're almost half way there!
-
-![awesome](https://raw.githubusercontent.com/learn-co-curriculum/dsc-phase-2-project-v2-3/main/halfway-there.gif)
-
-All that remains in Phase 2 is to put your newfound data science skills to use with a large project!
-
-In this project description, we will cover:
-
-* Project Overview: the project goal, audience, and dataset
-* Deliverables: the specific items you are required to produce for this project
-* Grading: how your project will be scored
-* Getting Started: guidance for how to begin working
-
 ## Project Overview
 
-For this project, you will use multiple linear regression modeling to analyze house sales in a northwestern county.
+This project aims to provide valuable insights for a real estate agency operating in King County, Washington, USA. Specifically, the agency seeks to provide accurate advice to homeowners on how home renovations can potentially affect the estimated value of their properties and homes, and by how much. This information will help the agency guide their clients towards making informed decisions on home renovations, which can maximize their return on investment when selling their properties.
 
-### Business Problem
+## Introduction
 
-It is up to you to define a stakeholder and business problem appropriate to this dataset.
+The goal of this project is to conduct extensive research on the real estate market in King County in order to explore the potential of renovating specific areas of a property to increase its value and make it more attractive to potential buyers. This approach can help homeowners to add functionality and beauty to their property while simultaneously boosting its resale value.
 
-If you are struggling to define a stakeholder, we recommend you complete a project for a real estate agency that helps homeowners buy and/or sell homes. A business problem you could focus on for this stakeholder is the need to provide advice to homeowners about how home renovations might increase the estimated value of their homes, and by what amount.
+To achieve this objective, we will employ multiple linear regression modeling to analyze house sales data in the King County area. By using statistical techniques, we aim to identify key factors that impact property sales in the region and provide valuable insights to guide our recommendations.
 
-### The Data
+The first sections focus on investigating, cleaning, wrangling, and engineering some new features. The next section contains 3 models and evaluation of each, ultimately leading us to select our best model for predicting house prices that will maximize profit. Finally, we will make recommendations and provide insight on house features that have the biggest impact on sale price to a team of real estate agents that are looking to get into the business of remodeling houses.
 
-This project uses the King County House Sales dataset, which can be found in  `kc_house_data.csv` in the data folder in this assignment's GitHub repository. The description of the column names can be found in `column_names.md` in the same folder. As with most real world data sets, the column names are not perfectly described, so you'll have to do some research or use your best judgment if you have questions about what the data means.
+## Business Problem
 
-It is up to you to decide what data from this dataset to use and how to use it. If you are feeling overwhelmed or behind, we recommend you **ignore** some or all of the following features:
+A group of real estate agents are looking to expand their business into renovating houses in addition to selling. They need guidance on assisting clients with recommendations on which home renovations may increase the estimated value of their homes. They want to accurately predict the value of homes based on the features of the house so they can maximize profits for their remodels. In order to accomplish this, they have enlisted our help in building a model to predict the price of homes in the county.
 
-* `date`
-* `view`
-* `sqft_above`
-* `sqft_basement`
-* `yr_renovated`
-* `zipcode`
-* `lat`
-* `long`
-* `sqft_living15`
-* `sqft_lot15`
+**Objectives:**
 
-### Key Points
+To provide insight on house features that have the biggest impact on sale price
 
-* **Your goal in regression modeling is to yield findings to support relevant recommendations. Those findings should include a metric describing overall model performance as well as at least two regression model coefficients.** As you explore the data and refine your stakeholder and business problem definitions, make sure you are also thinking about how a linear regression model adds value to your analysis. "The assignment was to use linear regression" is not an acceptable answer! You can also use additional statistical techniques other than linear regression, so long as you clearly explain why you are using each technique.
+To create a complex model using several different independent variables that can swifty and effectively achieve pricing estimates that may increase the estimated value of their homes
 
-* **You should demonstrate an iterative approach to modeling.** This means that you must build multiple models. Begin with a basic model, evaluate it, and then provide justification for and proceed to a new model. After you finish refining your models, you should provide 1-3 paragraphs in the notebook discussing your final model.
+To evaluate different models that ultimately lead to selecting our best model for maximizing profit after renovation
 
-* **Data visualization and analysis are no longer explicit project requirements, but they are still very important.** In Phase 1, your project stopped earlier in the CRISP-DM process. Now you are going a step further, to modeling. Data visualization and analysis will help you build better models and tell a better story to your stakeholders.
+## Data Understanding
 
-## Deliverables
+This data originates from the King County House Sales dataset, accessible through the King County Open Data platform. The dataset contains information on single-family home sales spanning from 2014 to 2015.
 
-There are three deliverables for this project:
+ The aspects we will be examining are as follows:
+ 
+1 price - sales price
 
-* A **non-technical presentation**
-* A **Jupyter Notebook**
-* A **GitHub repository**
+2 bedrooms - Number of bedrooms
 
-The deliverables requirements are almost the same as in the Phase 1 Project, and you can review those extended descriptions [here](https://github.com/learn-co-curriculum/dsc-phase-1-project-v2-3#deliverables). In general, everything is the same except the "Data Visualization" and "Data Analysis" requirements have been replaced by "Modeling" and "Regression Results" requirements.
+3 bathrooms - Number of bathrooms
 
-### Non-Technical Presentation
+4 sqft_living - Square footage of living space in the home
 
-Recall that the non-technical presentation is a slide deck presenting your analysis to ***business stakeholders***, and should be presented live as well as submitted in PDF form on Canvas.
+5 sqft_lot - Square footage of the lot
 
-We recommend that you follow this structure, although the slide titles should be specific to your project:
+6 floors - Number of floors (levels) in house
 
-1. Beginning
-    - Overview
-    - Business and Data Understanding
-2. Middle
-    - **Modeling**
-    - **Regression Results**
-3. End
-    - Recommendations
-    - Next Steps
-    - Thank you
+7 waterfront - whether the house is on a waterfront
 
-Make sure that your discussion of modeling and regression results is geared towards a non-technical audience! Assume that their prior knowledge of regression modeling is minimal. You don't need to explain how linear regression works, but you should explain why linear regression is useful for the problem context. Make sure you translate any metrics or coefficients into their plain language implications.
+8 grade - Overall grade of the house. Related to the construction and design of the house
 
-The graded elements for the non-technical presentation are the same as in [Phase 1](https://github.com/learn-co-curriculum/dsc-phase-1-project-v2-3#deliverables).
+9 yr_built - Year when house was built
 
-### Jupyter Notebook
+10 condition - How good the overall condition of the house is. Related to maintenance of house
 
-Recall that the Jupyter Notebook is a notebook that uses Python and Markdown to present your analysis to a ***data science audience***. You will submit the notebook in PDF format on Canvas as well as in `.ipynb` format in your GitHub repository.
 
-The graded elements for the Jupyter Notebook are:
+## Rationale:
 
-* Business Understanding
-* Data Understanding
-* Data Preparation
-* **Modeling**
-* **Regression Results**
-* Code Quality
+In choosing statistical analyses over basic data visualization, we opt for a more nuanced understanding of the intricate relationships within our dataset.
+While graphs offer visual representation, regression coefficients provide precise quantification of each feature's impact on house prices. This level of detail is paramount in the complex realm of real estate, where numerous factors converge to determine property values. Through regression analysis, we can discern subtle effects and interactions, offering a comprehensive assessment for our data science audience. Our modeling process was guided by these statistical insights, ensuring the model's accuracy and effectiveness.     
 
-### GitHub Repository
+## Modelling
 
-Recall that the GitHub repository is the cloud-hosted directory containing all of your project files as well as their version history.
+## Baseline model
+For this model, we created a model with all features to serve as our baseline.
 
-The requirements are the same as in [Phase 1](https://github.com/learn-co-curriculum/dsc-phase-1-project-v2-3#github-repository), except for the required sections in the `README.md`.
+![baseline model](https://github.com/elizabethnyambura/dsc-phase-2-project-v2-3/assets/136367890/7c247e7f-5fcd-4ca5-a95a-f265df7b9a7d)
 
-For this project, the `README.md` file should contain:
+##### Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+[2] The condition number is large, 5.48e+05. This might indicate that there are
+strong multicollinearity or other numerical problems.
 
-* Overview
-* Business and Data Understanding
-  * Explain your stakeholder audience here
-* **Modeling**
-* **Regression Results**
-* Conclusion
+### Baseline model Interpretation 
+The dependent variable being predicted is "price," which is the house price.
 
-Just like in Phase 1, the `README.md` file should be the bridge between your non technical presentation and the Jupyter Notebook. It should not contain the code used to develop your analysis, but should provide a more in-depth explanation of your methodology and analysis than what is described in your presentation slides.
+-The model's R-squared value (0.593) indicates how much of the variance in the target variable (house prices) is explained by the features. An R-squared of 0.593 is relatively good but suggests that there may still be room for improvement.
 
-## Grading
+-The model's adjusted R-squared is the same as the R-squared in this case, meaning there are no penalties for the inclusion of additional features.
 
-***To pass this project, you must pass each project rubric objective.*** The project rubric objectives for Phase 2 are:
+-The F-statistic (3146) and its associated p-value (0.00) suggest that the model, as a whole, is statistically significant.
 
-1. Attention to Detail
-2. Statistical Communication
-3. Data Preparation Fundamentals
-4. Linear Modeling
+-The coefficients (coef) for each feature represent how much the predicted price changes with a one-unit change in that feature, assuming all other features are constant. For example, a one-unit increase in square footage of living space (sqft_living) corresponds to an increase in predicted price of 216.4590 units, holding all other variables constant.
 
-### Attention to Detail
+-The p-values associated with each coefficient indicate their statistical significance. In this case, most coefficients have p-values less than 0.05 (usually considered significant), except for "bathrooms" (p-value = 0.007), which suggests that the number of bathrooms might have a weaker effect on house prices in this model.
 
-Just like in Phase 1, this rubric objective is based on your completion of checklist items. ***In Phase 2, you need to complete 70% (7 out of 10) or more of the checklist elements in order to pass the Attention to Detail objective.***
+### Baseline Model Visualization
 
-**NOTE THAT THE PASSING BAR IS HIGHER IN PHASE 2 THAN IT WAS IN PHASE 1!**
+#### Assumptions Check
 
-The standard will increase with each Phase, until you will be required to complete all elements to pass Phase 5 (Capstone).
+![baseline model image 1](https://github.com/elizabethnyambura/dsc-phase-2-project-v2-3/assets/136367890/21fb14da-4c16-4035-bc0c-1f0a82ab32c5)
 
-#### Exceeds Objective
+![baseline model image 2](https://github.com/elizabethnyambura/dsc-phase-2-project-v2-3/assets/136367890/99c9d3eb-c623-401e-8e93-4cd0837512d0)
 
-80% or more of the project checklist items are complete
+## Model 1 - Remove Outliers from Price
 
-#### Meets Objective (Passing Bar)
+The interquantile range (IQR) is the difference between the 75th (q75) and 25th percentiles (q25) of the data, therefore the middle 50% of the data. 1.5 multiplied by the IQR is a common way to identify and remove outliers that are less than q25 - (1.5 * IQR) and greater than q75 + (1.5 * IQR). I chose to remove outliers this way instead of 3 * std because the data was not normally distributed in the variables I was removing outliers from.
 
-70% of the project checklist items are complete
+![model 1 ](https://github.com/elizabethnyambura/dsc-phase-2-project-v2-3/assets/136367890/17979b55-c038-461c-913c-5bce617354be)
 
-#### Approaching Objective
+##### Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+[2] The condition number is large, 8.71e+05. This might indicate that there are
+strong multicollinearity or other numerical problems.
 
-60% of the project checklist items are complete
+#### Interpretation
 
-#### Does Not Meet Objective
+Overall, while the R-squared value has decreased slightly, the model's predictive accuracy has improved as indicated by lower RMSE values. This means that our model may provide more accurate price predictions, which can be valuable for our business stakeholders when making real estate decisions. However, it's essential to keep refining and iterating on the model to further enhance its performance.
 
-50% or fewer of the project checklist items are complete
+### Model 1 visualizations
 
-### Statistical Communication
+![model 1 visuals](https://github.com/elizabethnyambura/dsc-phase-2-project-v2-3/assets/136367890/67002417-588f-43eb-999c-20bfd2f20787)
 
-Recall that communication is one of the key data science "soft skills". In Phase 2, we are specifically focused on Statistical Communication. We define Statistical Communication as:
 
-> Communicating **results of statistical analyses** to diverse audiences via writing and live presentation
+## Model 2- Remove Outliers from Predictors
 
-Note that this is the same as in Phase 1, except we are replacing "basic data analysis" with "statistical analyses".
+![model 2 ](https://github.com/elizabethnyambura/dsc-phase-2-project-v2-3/assets/136367890/071613cb-8a89-4b10-a1bc-a1199e4f928c)
 
-High-quality Statistical Communication includes rationale, results, limitations, and recommendations:
+##### Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+[2] The condition number is large, 2.07e+05. This might indicate that there are
+strong multicollinearity or other numerical problems.
 
-* **Rationale:** Explaining why you are using statistical analyses rather than basic data analysis
-  * For example, why are you using regression coefficients rather than just a graph?
-  * What about the problem or data is suitable for this form of analysis?
-  * For a data science audience, this includes your reasoning for the changes you applied while iterating between models.
-* **Results:** Describing the overall model metrics and feature coefficients
-  * You need at least one overall model metric (e.g. r-squared or RMSE) and at least two feature coefficients.
-  * For a business audience, make sure you connect any metrics to real-world implications. You do not need to get into the details of how linear regression works.
-  * For a data science audience, you don't need to explain what a metric is, but make sure you explain why you chose that particular one.
-* **Limitations:** Identifying the limitations and/or uncertainty present in your analysis
-  * This could include p-values/alpha values, confidence intervals, assumptions of linear regression, missing data, etc.
-  * In general, this should be more in-depth for a data science audience and more surface-level for a business audience.
-* **Recommendations:** Interpreting the model results and limitations in the context of the business problem
-  * What should stakeholders _do_ with this information?
+#### Interpretation
 
-#### Exceeds Objective
+Overall, although the R-squared has decreased slightly, our model's predictive accuracy has improved, as evidenced by lower RMSE values. This suggests that our model may provide more accurate price predictions, which can be highly valuable for our business stakeholders in making informed real estate decisions. We should continue to monitor and refine our model to achieve the best possible results.
 
-Communicates the rationale, results, limitations, and specific recommendations of statistical analyses
+### Model 2 visualizations
 
-> See above for extended explanations of these terms.
+![model 2](https://github.com/elizabethnyambura/dsc-phase-2-project-v2-3/assets/136367890/7363d6b7-6023-4fb4-b51e-1921e25ae3d4)
 
-#### Meets Objective (Passing Bar)
+![model 2](https://github.com/elizabethnyambura/dsc-phase-2-project-v2-3/assets/136367890/7430f875-ecc1-4660-99ad-e10823fd95a5)
 
-Successfully communicates the results of statistical analyses without any major errors
+## Model 3 - Log Transformation
 
-> The minimum requirement is to communicate the _results_, meaning at least one overall model metric (e.g. r-squared or RMSE) as well as at least two feature coefficients. See the Approaching Objective section for an explanation of what a "major error" means.
+![model 3](https://github.com/elizabethnyambura/dsc-phase-2-project-v2-3/assets/136367890/0feeb006-df7f-4954-aac1-f7948b8c5ebc)
 
-#### Approaching Objective
+##### Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+[2] The condition number is large, 3.51e+04. This might indicate that there are
+strong multicollinearity or other numerical problems.
 
-Communicates the results of statistical analyses with at least one major error
+#### Interpretation 
 
-> A major error means that some aspect of your explanation is fundamentally incorrect. For example, if a feature coefficient is negative and you say that an increase in that feature results in an increase of the target, that would be a major error. Another example would be if you say that the feature with the highest coefficient is the "most statistically significant" while ignoring the p-value. One more example would be reporting a coefficient that is not statistically significant, rather than saying "no statistically significant linear relationship was found"
+R2 was 0.458, we have improved in this model to 0.491. Train RMSE: 186,658.29; Test RMSE: 182,969.03. Higher RMSE from ~143,000. Difference between train and test RMSE is acceptable. Model is not overfittted. Distibution of residuals is close to normal, still have some light tails indicating that errors are likely for extreme values. Homoscedasticity has greatly improved! Homes on the lower end now are more overpredicted, but due to the fact that we want a wide range of prices in our model it is acceptable. Even though our RMSE has increased, this is our best performing model because it passes the assumptions of regression.
 
-> "**If a coefficient's t-statistic is not significant, don't interpret it at all.** You can't be sure that the value of the corresponding parameter in the underlying regression model isn't really zero." _DeVeaux, Velleman, and Bock (2012), Stats: Data and Models, 3rd edition, pg. 801_. Check out [this website](https://web.ma.utexas.edu/users/mks/statmistakes/TOC.html) for extensive additional examples of mistakes using statistics.
+### Model 3 visualizations
 
-> The easiest way to avoid making a major error is to have someone double-check your work. Reach out to peers on Slack and ask them to confirm whether your interpretation makes sense!
+![model 3 visuals](https://github.com/elizabethnyambura/dsc-phase-2-project-v2-3/assets/136367890/cbffbbae-5f61-43c2-88bb-6ffab0e75c3e)
 
-#### Does Not Meet Objective
 
-Does not communicate the results of statistical analyses
+![model 3 visuals](https://github.com/elizabethnyambura/dsc-phase-2-project-v2-3/assets/136367890/0a47c504-af33-4ddf-8e28-4eb6a49a6bd0)
 
-> It is not sufficient to just display the entire results summary. You need to pull out at least one overall model metric (e.g. r-squared, RMSE) and at least two feature coefficients, and explain what those numbers mean.
 
-### Data Preparation Fundamentals
+## Scale the Final Model
 
-We define this objective as:
+To determine which features have the most impact on sale price, I will update my model fuction to scale the data using Standard Scaler. This will allow us to compare the effects of each feature on a level playing field.
 
-> Applying appropriate **preprocessing** and feature engineering steps to tabular data in preparation for statistical modeling
+![final model ](https://github.com/elizabethnyambura/dsc-phase-2-project-v2-3/assets/136367890/f15305e2-7a1f-4ea8-ba01-ce4dc7b6521a)
 
-The two most important components of preprocessing for the Phase 2 project are:
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+model6.params.sort_values(ascending=False).head(50)
 
-* **Handling Missing Values:** Missing values may be present in the features you want to use, either encoded as `NaN` or as some other value such as `"?"`. Before you can build a linear regression model, make sure you identify and address any missing values using techniques such as dropping or replacing data.
-* **Handling Non-Numeric Data:** A linear regression model needs all of the features to be numeric, not categorical. For this project, ***be sure to pick at least one non-numeric feature and try including it in a model.*** You can identify that a feature is currently non-numeric if the type is `object` when you run `.info()` on your dataframe. Once you have identified the non-numeric features, address them using techniques such as ordinal or one-hot (dummy) encoding.
+Intercept      12.991108
 
-There is no single correct way to handle either of these situations! Use your best judgement to decide what to do, and be sure to explain your rationale in the Markdown of your notebook.
+grade           0.197454
 
-Feature engineering is encouraged but not required for this project.
+sqft_living     0.187173
 
-#### Exceeds Objective
+condition       0.069224
 
-Goes above and beyond with data preparation, such as feature engineering or merging in outside datasets
+waterfront      0.039226
 
-> One example of feature engineering could be using the `date` feature to create a new feature called `season`, which represents whether the home was sold in Spring, Summer, Fall, or Winter.
+floors          0.010650
 
-> One example of merging in outside datasets could be finding data based on ZIP Code, such as household income or walkability, and joining that data with the provided CSV.
+bathrooms      -0.014737
 
-#### Meets Objective (Passing Bar)
+bedrooms       -0.032194
 
-Successfully prepares data for modeling, including converting at least one non-numeric feature into ordinal or binary data and handling missing data as needed
+dtype: float64
 
-> As a reminder, you can identify the non-numeric features by calling `.info()` on the dataframe and looking for type `object`.
+Features with the most impact on sale price ranked. The features with the most positive impact on sale price in relation to renovation are grade and sqft_living
 
-> Your final model does not necessarily need to include any features that were originally non-numeric, but you need to demonstrate your ability to handle this type of data.
+## Results:
 
-#### Approaching Objective
+1.In our final scaled model, we have achieved an R-squared value of 0.491, which indicates that approximately 49.1% of the variation in house prices can be explained by the selected features. This represents a slight improvement in model performance compared to previous iterations.
 
-Prepares some data successfully, but is unable to utilize non-numeric data
+2.The Root Mean Squared Error (RMSE) values for both the training and test datasets have decreased as well. The training RMSE is approximately 186,658.39, and the test RMSE is approximately 182,969.03. These lower RMSE values suggest that our model's predictions are more accurate and closer to the actual sale prices of houses.
 
-> If you simply subset the dataframe to only columns with type `int64` or `float64`, your model will run, but you will not pass this objective.
+3.Among the key features, "grade" with a coeff of 0.197 and "sqft_living" with a coeff of 0.187 have the most positive impact on sale price, suggesting that investing in improving the quality of the house and increasing its living space could potentially lead to higher resale values. However, it's crucial to note that the impact of some features, such as "bathrooms" and "bedrooms," appears to be negative, which means that simply adding more of these features may not necessarily increase the resale value.
 
-#### Does Not Meet Objective
+## Limitations
 
-Does not prepare data for modeling
+Limitations of this model include the fact that it still relies on simplified linear relationships between features and house prices. It doesn't capture all the nuances and interactions that could exist in the real estate market. Additionally, while the R-squared value has improved, there's room for further refinement.
 
-### Linear Modeling
+## Recommendations
 
-According to [Kaggle's 2020 State of Data Science and Machine Learning Survey](https://www.kaggle.com/kaggle-survey-2020), linear and logistic regression are the most popular machine learning algorithms, used by 83.7% of data scientists. They are small, fast models compared to some of the models you will learn later, but have limitations in the kinds of relationships they are able to learn.
+In the final model with all features excluding sqft_lot, our model's performance based on the adjusted R-squared improved from 0.458 to 0.491. Meaning that 41.9% of the variation of the price variable within the data is explained by our model. In the final model, all features included in the model have statistical significance relationship with price. All p-values are less than 0.05.
 
-In this project you are required to use linear regression as the primary statistical analysis, although you are free to use additional statistical techniques as appropriate.
+**Coefficient Interpretations:**
 
-#### Exceeds Objective
+For every increase in the grade of a home, it increases the price of a home by 19.7% For every square foot of living added to a home, it increases the price of a home by 18.7% For every increase in condition to a home, it increases the price of a home by 6.9% For every floor added to a home, it increases the price of a home by 1.0% For every bathroom added to a home, it decreases the price of the home by 1.4% For every bedroom added to a home, it decreases the price of the home by 3.2%
 
-Goes above and beyond in the modeling process, such as recursive feature selection
+**Conclusions for King County Real Estate Agents:**
 
-#### Meets Objective (Passing Bar)
+1.In order to maximize the price of a home, you should recommend to your clients that they should use great quality products when rennovating their home to increase the grade of their home to highest possible level.
 
-Successfully builds a baseline model as well as at least one iterated model, and correctly extracts insights from a final model without any major errors
+2.If the seller is wanting to expand the size of their home, creating another floor is a great option to increase the price of their home.
 
-> We are looking for you to (1) create a baseline model, (2) iterate on that model, making adjustments that are supported by regression theory or by descriptive analysis of the data, and (3) select a final model and report on its metrics and coefficients
+3.Improving the condition of your home to a minimum, average condition, will increase your home's value by 6.9%.
 
-> Ideally you would include written justifications for each model iteration, but at minimum the iterations must be _justifiable_
+## Next Steps
+1.Add more features to our model to see the affects on adjusted R-squared.
 
-> For an explanation of "major errors", see the description below
-
-#### Approaching Objective
-
-Builds multiple models with at least one major error
-
-> The number one major error to avoid is including the target as one of your features. For example, if the target is `price` you should NOT make a "price per square foot" feature, because that feature would not be available if you didn't already know the price.
-
-> Other examples of major errors include: using a target other than `price`, attempting only simple linear regression (not multiple linear regression), dropping multiple one-hot encoded columns without explaining the resulting baseline, or using a unique identifier (`id` in this dataset) as a feature.
-
-#### Does Not Meet Objective
-
-Does not build multiple linear regression models
-
-## Getting Started
-
-Please start by reviewing the contents of this project description. If you have any questions, please ask your instructor ASAP.
-
-Next, you will need to complete the [***Project Proposal***](#project_proposal) which must be reviewed by your instructor before you can continue with the project.
-
-Here are some suggestions for creating your GitHub repository:
-
-1. Fork the [Phase 2 Project Repository](https://github.com/learn-co-curriculum/dsc-phase-2-project-v2-3), clone it locally, and work in the `student.ipynb` file. Make sure to also add and commit a PDF of your presentation to your repository with a file name of `presentation.pdf`.
-2. Or, create a new repository from scratch by going to [github.com/new](https://github.com/new) and copying the data files from the Phase 2 Project Repository into your new repository.
-   - Recall that you can refer to the [Phase 1 Project Template](https://github.com/learn-co-curriculum/dsc-project-template) as an example structure
-   - This option will result in the most professional-looking portfolio repository, but can be more complicated to use. So if you are getting stuck with this option, try forking the project repository instead
-
-## Summary
-
-This is your first modeling project! Take what you have learned in Phase 2 to create a project with a more sophisticated analysis than you completed in Phase 1. You will build on these skills as we move into the predictive machine learning mindset in Phase 3. You've got this!
+2.Create a similar tool for buyers as well that helps them decide what to offer, or what they can likely negotiate down to for a fair price
